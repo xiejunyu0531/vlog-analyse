@@ -1,6 +1,6 @@
 # 多平台移植指南（Porting Guide）
 
-tiantianquananalyse 不绑定 Claude Code。它的核心是**方法论 + 知识库 + 一套提示词流程**，全是纯文本，天生可移植。
+vlog-analyse 不绑定 Claude Code。它的核心是**方法论 + 知识库 + 一套提示词流程**，全是纯文本，天生可移植。
 本文告诉你怎么把它搬到 Coze、Flowith、OpenClaw、任意 LLM，甚至做成 MCP，让任何 agent 都能用——帮你诊断自己的视频为什么不火。
 
 ---
@@ -34,7 +34,7 @@ tiantianquananalyse 不绑定 Claude Code。它的核心是**方法论 + 知识�
 
 ### 1. Claude Code（参考实现，已完成）
 - 脑 = `SKILL.md` + `references/`
-- H-1 = youtube-transcript skill / WebFetch ｜ H-2 = 读写 `~/.tiantianquananalyse/profile.md` ｜ H-3 = 写 `./tiantianquananalyse-output/`
+- H-1 = youtube-transcript skill / WebFetch ｜ H-2 = 读写 `~/.vlog-analyse/profile.md` ｜ H-3 = 写 `./vlog-analyse-output/`
 - 直接 `git clone` 进 `.claude/skills/` 即用。
 
 ### 2. Coze / 扣子（最成熟，Chinese 创作者最多）
@@ -56,9 +56,9 @@ tiantianquananalyse 不绑定 Claude Code。它的核心是**方法论 + 知识�
 ### 5. Codex（OpenAI 的编码/终端 agent）
 - Codex 能读文件、能联网、能读写本地文件——三只手齐全，和 Claude Code 一样跑。
 - 区别：Codex **不靠 description 自动触发**，你手动喊它读：
-  > 读 `~/.claude/skills/tiantianquananalyse/SKILL.md` 和它的 `references/`，按这个流程诊断这条视频：<链接>
-- H-1 抓稿 = Codex 联网/让用户贴稿 ｜ H-2 定位 = 读写 `~/.tiantianquananalyse/profile.md` ｜ H-3 产出 = 写本地文件。
-- 想让它常驻：在项目的 `AGENTS.md` 里加一句「诊断视频时读 tiantianquananalyse/SKILL.md 按它执行」，Codex 每次自动带上。
+  > 读 `~/.claude/skills/vlog-analyse/SKILL.md` 和它的 `references/`，按这个流程诊断这条视频：<链接>
+- H-1 抓稿 = Codex 联网/让用户贴稿 ｜ H-2 定位 = 读写 `~/.vlog-analyse/profile.md` ｜ H-3 产出 = 写本地文件。
+- 想让它常驻：在项目的 `AGENTS.md` 里加一句「诊断视频时读 vlog-analyse/SKILL.md 按它执行」，Codex 每次自动带上。
 
 ### 6. 任意 LLM / 纯系统提示词（最低门槛，零平台依赖）
 - 把 `SKILL.md` + `references/*.md` 拼成**一段系统提示词**（或首条消息）灌给任意大模型。
@@ -75,9 +75,9 @@ tiantianquananalyse 不绑定 Claude Code。它的核心是**方法论 + 知识�
 
 不管搬到哪，跑通后拿一条真实扑了的视频测一遍，确认这三条还成立：
 
-1. **产出是病因诊断卡 + 改进方案**，不是一段"你需要注意节奏"的空话。
-2. **贴合用户自己的定位**（填了定位时），不是给所有人同一份。
-3. **改进方案必须贴合用户定位**——不是给一个谁都能用的通用建议。
+1. **产出是结构化的**：病因诊断卡 + 2-3 条改进方案（原句 → 改成什么 → 为什么）+ 重写示范，不是一段"你需要注意节奏"的空话。
+2. **贴合用户自己的定位**（填了定位时）：同一条视频，不同账号给出不同的改法，而不是给所有人同一份通用建议。
+3. **敢说真话**：选题内核本身就是错的，它要直接说"这条不该拍，因为 XXX"，而不是硬救。
 
 三条都过，就是一次合格的移植。
 

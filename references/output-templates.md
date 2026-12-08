@@ -114,7 +114,7 @@
 
 ## 落档格式
 
-一次诊断的完整产出，存成一个 markdown 文件到 `./tiantianquananalyse-output/`：
+一次诊断的完整产出，存成一个 markdown 文件到 `./vlog-analyse-output/`：
 
 ```
 # 诊断：<视频标题/关键词>

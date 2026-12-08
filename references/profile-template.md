@@ -1,13 +1,13 @@
 # 用户定位档案（首次填一次，之后自动复用）
 
-档案存在 `~/.tiantianquananalyse/profile.md`。这是 tiantianquananalyse 能诊断出「**你的**视频到底哪里出了问题」而不是「正确的废话」的关键。
+档案存在 `~/.vlog-analyse/profile.md`。这是 vlog-analyse 能诊断出「**你的**视频到底哪里出了问题」而不是「正确的废话」的关键。
 
 ---
 
 ## 首次引导：怎么问用户
 
 第一次用时，用**聊天的方式**问下面几个问题，别像填表一样冷冰冰。用户答得越具体，之后诊断出的改进方案越贴合。
-一次问完，别来回追问。用户答完，整理成下面的档案格式写入 `~/.tiantianquananalyse/profile.md`。
+一次问完，别来回追问。用户答完，整理成下面的档案格式写入 `~/.vlog-analyse/profile.md`。
 
 引导话术示例：
 
@@ -24,7 +24,7 @@
 
 ---
 
-## 档案格式（写入 `~/.tiantianquananalyse/profile.md`）
+## 档案格式（写入 `~/.vlog-analyse/profile.md`）
 
 ```markdown
 # 我的账号定位
@@ -60,4 +60,4 @@
 
 - 每次诊断 Step 0 先读这个档案。读到了 → 用它做「定位诊断」和「改进方案适配」。
 - 用户想改定位（换方向、换人群）→ 直接改这个文件，覆盖更新日期。
-- 想同时管理多个账号 → 存成 `~/.tiantianquananalyse/profile-<账号名>.md`，诊断时先问用哪个。
+- 想同时管理多个账号 → 存成 `~/.vlog-analyse/profile-<账号名>.md`，诊断时先问用哪个。
