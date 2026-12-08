@@ -2,7 +2,7 @@
 
 > 你的视频为什么不火 → 找到具体病因 → 结合你的定位 → 给出能直接改的方案
 
-一个开源的 [Claude Code](https://claude.com/claude-code) skill。丢给它你自己的一条视频链接或逐字稿，
+一个开源的 Agent skill。丢给它你自己的一条视频链接或逐字稿，
 它像医生一样逐层检查「钩子 / 结构 / 情绪 / 选题内核」，**定位到具体哪一步断了**，
 再结合你自己的账号定位，产出你能直接拿去改的病因诊断卡、改进方案和重写示范。
 
@@ -19,15 +19,14 @@
 ## 目录
 
 - [它解决什么问题](#它解决什么问题)
-- [快速开始](#快速开始)
+- [使用方法](#使用方法)
 - [一次诊断长什么样](#一次诊断长什么样)
 - [诊断流程（6 步）](#诊断流程6-步)
 - [适合什么人](#适合什么人)
 - [它和普通「视频分析 / AI 总结」的区别](#它和普通视频分析--ai-总结的区别)
 - [仓库结构](#仓库结构)
-- [多平台：不只在 Claude Code](#多平台不只在-claude-code)
+- [多平台：任意 Agent 都能跑](#多平台任意-agent-都能跑)
 - [隐私](#隐私)
-- [常见问题](#常见问题)
 - [License](#license)
 
 ---
@@ -43,41 +42,39 @@ vlog-analyse 补上中间这一步：**把「感觉不对」变成「知道具�
 
 ---
 
-## 快速开始
+## 使用方法
 
-### 1. 安装
+### 1. 安装（二选一）
 
-vlog-analyse 是一个标准 Claude Code skill，把整个文件夹放进你的 skills 目录即可：
+- **放入技能目录**：将整个仓库 clone 到 Agent 的 skills 目录，如 `~/.claude/skills/vlog-analyse`；
 
-```bash
-# 用户级（所有项目可用）
-git clone https://github.com/xiejunyu0531/vlog-analyse.git ~/.claude/skills/vlog-analyse
+  ```bash
+  git clone https://github.com/xiejunyu0531/vlog-analyse.git ~/.claude/skills/vlog-analyse
+  ```
 
-# 或项目级（只在当前项目可用）
-git clone https://github.com/xiejunyu0531/vlog-analyse.git .claude/skills/vlog-analyse
-```
+- **直接对话安装**：向 Agent 发送——
 
-也可以直接下载 ZIP 解压后拷进去——它没有一行代码，纯 markdown + 一个 json。
+  > 帮我安装这个 skill：https://github.com/xiejunyu0531/vlog-analyse
 
-### 2. 用
+  它没有一行代码，纯 markdown + 一个 json，任何能读文件的 Agent 都装得上。
 
-装好后在 Claude Code 里直接说：
+### 2. 调用
 
-```
-帮我诊断这条视频 https://www.xiaohongshu.com/explore/xxxx
-```
+向 Agent 提出需求即可，例如：
 
-或者「这条为什么没起来」「我哪里拍错了」「这条扑了，怎么救」都会触发。没有字幕的平台，直接把逐字稿贴给它就行。
+> 用 vlog-analyse 帮我诊断这条视频为什么没起来：https://www.xiaohongshu.com/explore/xxxx
 
-### 3. 第一次会问你一分钟
+「这条为什么没起来」「我哪里拍错了」「这条扑了，怎么救」都会触发。
+没有字幕的平台，直接把逐字稿贴给它就行。
 
-它先花一分钟问你几个问题（做什么内容、给谁看、你的风格人设、你有什么独特经历、你不碰什么），
-存成 `~/.vlog-analyse/profile.md`。**只填一次**，之后每次诊断自动复用。
-不想填也行，说「先不填」，走通用模式。
+### 3. 交互流程（Agent 自动执行）
 
-### 4. 拿到产出
+- **首次诊断**：确认你的账号定位——一次性问几个问题（做什么内容 / 给谁看 / 风格人设 / 独特经历 / 不碰什么）
+  → 存成 `~/.vlog-analyse/profile.md`（只填一次，之后自动复用）→ 再进入诊断
+- **诊断一条视频**：抓逐字稿并存档 → 四维病因诊断（钩子 / 结构 / 情绪 / 选题内核）→ 对照钩子库找缺失环节
+  → 结合你的定位找根因 → 输出病因诊断卡 + 2-3 条改进方案 + 重写示范 → 落档到 `./vlog-analyse-output/`
+- **不填定位也能跑**：走通用模式，只输出「这条视频在通用层面的病因 + 3 个改进方向」，你自己判断
 
-病因诊断卡 + 2-3 条改进方案 + 重写示范，自动存到 `./vlog-analyse-output/`，能直接拿去改或重拍。
 完整示例见 [`examples/example-diagnosis.md`](examples/example-diagnosis.md)。
 
 ---
@@ -187,10 +184,10 @@ vlog-analyse/
 
 ---
 
-## 多平台：不只在 Claude Code
+## 多平台：任意 Agent 都能跑
 
 它没有一行私有代码——核心是**方法论 + 知识库 + 提示词流程**，纯文本，天生可移植。
-Claude Code 只是**参考实现**。同一套核心可以搬到 **Coze / 扣子、Flowith、OpenClaw、Codex、任意 LLM，甚至做成 MCP**。
+Claude Code / Codex / OpenClaw 只是**参考实现**，同一套核心同样能搬到 **Coze / 扣子、Flowith、任意 LLM，甚至做成 MCP**。
 
 原理是「脑 / 手分离」：
 
@@ -207,26 +204,6 @@ Claude Code 只是**参考实现**。同一套核心可以搬到 **Coze / 扣子
 
 你的账号定位只存在你本机的 `~/.vlog-analyse/profile.md`，诊断产出只落在你当前目录，
 不上传任何地方、不调用任何外部账号。要清空，删掉这两个路径即可。
-
----
-
-## 常见问题
-
-**以前那个 `tiantianquananalyse` 呢？**
-同一个项目，只是改了名字。仓库已迁到 `xiejunyu0531/vlog-analyse`，配置目录改为 `~/.vlog-analyse/`。
-如果之前填过档案，把旧的 `~/.tiantianquananalyse/profile.md` 拷到新目录即可继续用。
-
-**抖音 / 小红书没有字幕，抓不到稿怎么办？**
-直接把逐字稿或截图贴给它（Step 1 支持用户贴稿）。抓不到全片时它会如实标注缺失部分，缺失处推断标 `[推测]`，不会假装看了全片。
-
-**我不想填定位，行吗？**
-行。走通用模式，只输出「这条视频在通用层面的病因 + 3 个改进方向」，你自己判断。但个性化诊断的价值会打折。
-
-**它会一味哄我吗？**
-不会。选题内核本身就是错的，它会直接说「这条不该拍，因为 XXX」——改结构也救不回来的选题，它不硬救。
-
-**能一次诊一批视频吗？**
-设计上是一次诊透一条。批量场景（比如给学员演示）建议一条条跑，否则产出会被稀释成糊弄。
 
 ---
 
