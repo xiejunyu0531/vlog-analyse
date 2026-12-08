@@ -11,7 +11,7 @@
 ```
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![纯文本](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-%E7%BA%AF%E6%96%87%E6%9C%AC%2C%E9%9B%B6%E4%BB%A3%E7%A0%81-green)](PORTING.md)
+[![纯文本](https://img.shields.io/badge/%E4%BE%9D%E8%B5%96-%E7%BA%AF%E6%96%87%E6%9C%AC%2C%E9%9B%B6%E4%BB%A3%E7%A0%81-green)](#多平台任意-agent-都能跑)
 [![流程](https://img.shields.io/badge/%E8%AF%8A%E6%96%AD-6%20%E6%AD%A5%E6%B5%81%E7%A8%8B-blue)](SKILL.md)
 
 ---
@@ -165,12 +165,11 @@ vlog-analyse/
 ├── SKILL.md                        # 主流程（Step 0-6，触发条件 + 红线约束）
 ├── references/
 │   ├── hook-library.md             # 通用爆款钩子类型 + 结构模板（12 钩子 / 5 结构）
-│   ├── hook-library.json           # 上者的机器可读版（供 Coze / Flowith 导入知识库）
+│   ├── hook-library.json           # 上者的机器可读版（供任意 Agent 平台导入知识库）
 │   ├── profile-template.md         # 首次填定位的引导话术 + 档案格式
 │   └── output-templates.md         # 病因诊断卡 / 改进方案 / 重写示范格式
 ├── examples/
 │   └── example-diagnosis.md        # 一次完整诊断示例（虚构用户，全流程走一遍）
-├── PORTING.md                      # 多平台移植指南（Coze / Flowith / OpenClaw / MCP…）
 ├── LICENSE
 └── README.md
 ```
@@ -187,7 +186,7 @@ vlog-analyse/
 ## 多平台：任意 Agent 都能跑
 
 它没有一行私有代码——核心是**方法论 + 知识库 + 提示词流程**，纯文本，天生可移植。
-Claude Code / Codex / OpenClaw 只是**参考实现**，同一套核心同样能搬到 **Coze / 扣子、Flowith、任意 LLM，甚至做成 MCP**。
+**Claude Code / Codex / Workbuddy / 千问 / 豆包**，任何能读文件的 Agent 都能直接跑。
 
 原理是「脑 / 手分离」：
 
@@ -195,8 +194,7 @@ Claude Code / Codex / OpenClaw 只是**参考实现**，同一套核心同样能
 - **手** = 三只手（抓逐字稿 / 存用户定位 / 存产出），每个平台用自己的方式接；
   三只手都能降级成「让用户手动做」，所以哪怕最简单的平台也能跑最小可用版。
 
-👉 逐平台落地映射见 **[PORTING.md](PORTING.md)**。
-结构化知识库（可直接导入 Coze / Flowith）见 [`references/hook-library.json`](references/hook-library.json)。
+👉 结构化知识库（可直接导入任意 Agent 平台当知识库）见 [`references/hook-library.json`](references/hook-library.json)。
 
 ---
 

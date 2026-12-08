@@ -1,7 +1,7 @@
 {
   "name": "vlog-analyse-hook-library",
   "version": "1.0",
-  "description": "通用爆款钩子库的机器可读版。可直接导入 Coze / Flowith 等平台当知识库，或供任何 agent 检索。配套人类可读版：hook-library.md",
+  "description": "通用爆款钩子库的机器可读版。可直接导入任意 Agent 平台当知识库，或供任何 agent 检索。配套人类可读版：hook-library.md",
   "license": "MIT",
   "hooks": [
     { "id": "H1", "name_cn": "好奇缺口", "name_en": "Curiosity Gap", "mechanism": "制造一个必须看完才知道答案的信息缺口", "example": "我发现一个99%的人都不知道的…" },
